@@ -1,0 +1,11 @@
+services:
+  domain-gen:
+    build: .
+    image: domain-gen:latest
+    container_name: domain-gen
+    ports:
+      - "3177:3177"
+    environment:
+      - NODE_ENV=production
+      - PORT=3177
+    restart: unless-stopped
